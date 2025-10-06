@@ -1,15 +1,140 @@
 * Quickmarks
 
-** Features
+[[../../actions/workflows/build.yml/badge.svg]]
 
-   - Named bookmarks
-   - Named images (e.g. logos, memes etc)
-   - Org mode integration
-   
+A simple Emacs package for managing named bookmarks and images with Org mode integration.
+
 ** Installation
-   
-   This plugin is not currently available on any repository, so the simplest way to install is via [[https://github.com/raxod502/straight.el][straight.el]].
 
-  #+BEGIN_SRC emacs-lisp
-    (use-package quickmarks.el :straight (quickmarks.el :host github :repo "iocanel/quickmarks.el"))
-  #+END_SRC
+This package is not yet published on MELPA or other package repositories. You can install it using package managers like ~elpaca~, ~straight~, or ~use-package~ with ~:ensure nil~.
+
+*** Using elpaca
+
+#+begin_src emacs-lisp
+(use-package quickmarks
+  :elpaca (quickmarks :host github :repo "iocanel/quickmarks.el")
+  :commands (quickmarks-bookmark quickmarks-image quickmarks-list))
+#+end_src
+
+*** Using straight
+
+#+begin_src emacs-lisp
+(use-package quickmarks
+  :straight (quickmarks :type git :host github :repo "iocanel/quickmarks.el")
+  :commands (quickmarks-bookmark quickmarks-image quickmarks-list))
+#+end_src
+
+*** Manual installation
+
+1. Clone the repository:
+   #+begin_src bash
+   git clone https://github.com/iocanel/quickmarks.el.git
+   #+end_src
+
+2. Add to your Emacs configuration:
+   #+begin_src emacs-lisp
+   (add-to-list 'load-path "/path/to/quickmarks.el")
+   (require 'quickmarks)
+   #+end_src
+
+** Usage
+
+*** Named Bookmarks
+
+Use quickmarks to create and manage named bookmarks for frequently accessed locations:
+
+#+begin_src emacs-lisp
+;; Create a named bookmark
+(quickmarks-bookmark "config" "~/.emacs.d/init.el")
+
+;; Open a bookmarked location
+(quickmarks-open "config")
+#+end_src
+
+*** Named Images
+
+Store and access images like logos, memes, or diagrams:
+
+#+begin_src emacs-lisp
+;; Add a named image
+(quickmarks-image "logo" "/path/to/company-logo.png")
+
+;; Insert image reference in org mode
+(quickmarks-insert-image "logo")
+#+end_src
+
+*** Org Mode Integration
+
+Quickmarks integrates seamlessly with Org mode for easy insertion of bookmarks and images:
+
+- Use ~quickmarks-insert-link~ to insert bookmark links
+- Use ~quickmarks-insert-image~ to insert image references
+- Access through org-mode commands for quick insertion
+
+** Configuration
+
+*** Customization Options
+
+The package provides several customization options:
+
+- ~quickmarks-bookmark-file~ (default: ~"~/.emacs.d/quickmarks-bookmarks"~): File to store bookmark definitions.
+
+- ~quickmarks-image-file~ (default: ~"~/.emacs.d/quickmarks-images"~): File to store image definitions.
+
+- ~quickmarks-auto-save~ (default: ~t~): Whether to automatically save bookmarks and images when added.
+
+- ~quickmarks-completion-system~ (default: ~'completing-read~): Completion system to use (completing-read, ivy, helm, etc.).
+
+*** Example Configuration
+
+#+begin_src emacs-lisp
+(use-package quickmarks
+  :elpaca (quickmarks :host github :repo "iocanel/quickmarks.el")
+  :commands (quickmarks-bookmark quickmarks-image quickmarks-list)
+  :custom
+  (quickmarks-bookmark-file "~/my-bookmarks")
+  (quickmarks-image-file "~/my-images")
+  (quickmarks-auto-save t)
+  (quickmarks-completion-system 'ivy))
+#+end_src
+
+*** Key Bindings
+
+The package doesn't set any key bindings by default. You can add your own key bindings:
+
+#+begin_src emacs-lisp
+;; Option 1: Using use-package :bind
+(use-package quickmarks
+  :elpaca (quickmarks :host github :repo "iocanel/quickmarks.el")
+  :commands (quickmarks-bookmark quickmarks-image quickmarks-list)
+  :bind (("C-c q b" . quickmarks-bookmark)
+         ("C-c q i" . quickmarks-image)
+         ("C-c q l" . quickmarks-list)
+         ("C-c q o" . quickmarks-open)))
+#+end_src
+
+#+begin_src emacs-lisp
+;; Option 2: Using define-key
+(global-set-key (kbd "C-c q b") 'quickmarks-bookmark)
+(global-set-key (kbd "C-c q i") 'quickmarks-image)
+(global-set-key (kbd "C-c q l") 'quickmarks-list)
+(global-set-key (kbd "C-c q o") 'quickmarks-open)
+#+end_src
+
+#+begin_src emacs-lisp
+;; Option 3: For org-mode specific bindings
+(with-eval-after-load 'org
+  (define-key org-mode-map (kbd "C-c q l") 'quickmarks-insert-link)
+  (define-key org-mode-map (kbd "C-c q i") 'quickmarks-insert-image))
+#+end_src
+
+Suggested key bindings:
+- ~C-c q b~ for creating bookmarks
+- ~C-c q i~ for adding images
+- ~C-c q l~ for listing/inserting links
+- ~C-c q o~ for opening bookmarks
+
+** Requirements
+
+- Emacs 27.1 or newer
+- Org mode for integration features

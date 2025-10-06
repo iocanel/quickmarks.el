@@ -3,4 +3,4 @@
 # key: qml
 # --
 #+CAPTION: ${1:Name}
-[[${1:$(qm-avatar-by-name yas-text)}]] $0
+[[${1:$(quickmarks-avatar-by-name yas-text)}]] $0

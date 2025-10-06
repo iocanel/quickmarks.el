@@ -1,0 +1,29 @@
+# Compiled Emacs Lisp files
+*.elc
+
+# Eask directories
+.eask/
+
+# Build artifacts
+dist/
+
+# Backup files
+*~
+\#*\#
+.\#*
+
+# Temporary files
+.DS_Store
+Thumbs.db
+
+# IDE/Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Package archives
+*.tar
+*.tar.gz
+*.tar.xz
+*.zip
